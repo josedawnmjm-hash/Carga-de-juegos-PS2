@@ -3,53 +3,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Catálogo PS2</title>
+<title>LA HOGUERA STORE - Catálogo PS2</title>
 <style>
   * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
   }
   body {
-    background-color: #181818;
+    background-color: #212121;
     color: #ffffff;
-    padding: 14px 12px 95px 12px;
+    padding-bottom: 95px;
   }
 
-  .ps2-header {
-    max-width: 1100px;
-    margin: 0 auto 12px auto;
+  /* Barra superior estilo Google Sites */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: rgba(33, 33, 33, 0.92);
+    backdrop-filter: blur(6px);
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #333333;
   }
-  .ps2-title {
-    font-size: 22px;
-    font-weight: bold;
-    margin-bottom: 4px;
+  .top-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .store-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #333333;
+  }
+  .store-nav-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #f0f0f0;
+  }
+  .top-search-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  /* Banner principal con imagen de personajes PS2 */
+  .hero-banner {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background-color: #3a424a;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('banner.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .hero-banner h1 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.8);
+    letter-spacing: 0.5px;
+  }
+
+  /* Sección de presentación de LA HOGUERA STORE */
+  .store-info {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 18px 14px 18px;
+  }
+  .store-heading {
+    text-align: center;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
     color: #ffffff;
   }
-  .ps2-subtitle {
-    font-size: 13.5px;
-    color: #bbbbbb;
-    margin-bottom: 12px;
+  .store-desc {
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: #e6e6e6;
+    margin-bottom: 14px;
+  }
+  .store-contact-line {
+    font-size: 15px;
+    color: #e6e6e6;
+    margin-bottom: 20px;
+  }
+  .store-contact-line a {
+    color: #ffffff;
+    text-decoration: underline;
+    font-weight: 500;
+  }
+
+  /* Botones sociales (WhatsApp, Facebook, Instagram) */
+  .social-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 10px 0 24px 0;
+  }
+  .social-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.15s;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  }
+  .social-btn:active {
+    transform: scale(0.94);
+  }
+  .social-wa {
+    background: #25D366;
+  }
+  .social-fb {
+    background: #1877F2;
+  }
+  .social-ig {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  }
+  .social-btn svg {
+    width: 30px;
+    height: 30px;
+    fill: #ffffff;
+  }
+
+  /* Título de sección y buscador */
+  .section-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 12px;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 6px 0 14px 0;
+    color: #ffffff;
   }
   .ps2-search {
     width: 100%;
     padding: 12px 14px;
     border-radius: 8px;
     border: 1px solid #444444;
-    background: #262626;
+    background: #2c2c2c;
     color: #ffffff;
     font-size: 16px;
     outline: none;
+    margin-bottom: 14px;
   }
   .ps2-search:focus {
     border-color: #25D366;
   }
 
-  /* 2 columnas en celular, alineadas a la misma altura por fila */
+  /* Grilla de 2 columnas en celular alineadas */
   .ps2-grid {
-    max-width: 1100px;
-    margin: 14px auto 0 auto;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
@@ -63,9 +189,9 @@
   }
 
   .ps2-card {
-    background: #222222;
-    border: 2px solid #333333;
-    border-radius: 10px;
+    background: #2a2a2a;
+    border: 2px solid #383838;
+    border-radius: 8px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -79,11 +205,11 @@
     background: #1c3324;
   }
 
-  /* Recuadro de portada proporción 294 x 417 */
+  /* Recuadro de portada 294 x 417 */
   .ps2-cover-box {
     width: 100%;
     aspect-ratio: 294 / 417;
-    background: #2b2b2b;
+    background: #1a1a1a;
     border-bottom: 1px solid #383838;
     display: flex;
     align-items: center;
@@ -133,7 +259,7 @@
     font-weight: bold;
     font-size: 12px;
     cursor: pointer;
-    background: #3a3a3a;
+    background: #3d3d3d;
     color: #ffffff;
     margin-top: auto;
   }
@@ -142,15 +268,15 @@
     color: #000000;
   }
 
-  /* Barra inferior fija en toda la pantalla */
+  /* Barra inferior fija de pedido */
   .ps2-cart-bar {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
     z-index: 9999;
-    background: #111111;
-    border-top: 1px solid #333333;
+    background: #141414;
+    border-top: 1px solid #383838;
     padding: 10px 14px;
     display: flex;
     justify-content: space-between;
@@ -185,14 +311,52 @@
 </head>
 <body>
 
-  <div class="ps2-header">
-    <h1 class="ps2-title">Catálogo PS2</h1>
-    <p class="ps2-subtitle">Tocá <strong>+ Añadir</strong> en los juegos que quieras y enviá tu lista por WhatsApp.</p>
-    <input type="text" id="ps2SearchInput" class="ps2-search" placeholder="🔍 Buscar juego (ej: Crash, GTA, PES)...">
-  </div>
+  <!-- Barra superior -->
+  <nav class="top-nav">
+    <div class="top-nav-left">
+      <img src="logo.jpg" alt="La Hoguera" class="store-logo" onerror="this.style.display='none'">
+      <span class="store-nav-title">LA HOGUERA STORE</span>
+    </div>
+    <button type="button" class="top-search-btn" onclick="document.getElementById('ps2SearchInput').focus()" aria-label="Buscar">🔍</button>
+  </nav>
 
-  <div class="ps2-grid" id="ps2GamesGrid"></div>
+  <!-- Banner superior -->
+  <header class="hero-banner">
+    <h1>Listado</h1>
+  </header>
 
+  <!-- Info de LA HOGUERA STORE -->
+  <section class="store-info">
+    <h2 class="store-heading">LA HOGUERA STORE: 🎮</h2>
+    <p class="store-desc">✔️ Realizamos carga de juegos de PS2 vía (Pendrive/MX4SIO/HDD)</p>
+    <p class="store-contact-line">
+      Contactos click en <a href="https://wa.me/595976348162" target="_blank">WhatsApp: 0976348162</a>
+    </p>
+
+    <!-- Íconos sociales -->
+    <div class="social-row">
+      <a class="social-btn social-wa" href="https://wa.me/595976348162" target="_blank" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/></svg>
+      </a>
+      <!-- Reemplazá el # con el link de tu página de Facebook -->
+      <a class="social-btn social-fb" href="#" target="_blank" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z"/></svg>
+      </a>
+      <!-- Reemplazá el # con el link de tu perfil de Instagram -->
+      <a class="social-btn social-ig" href="#" target="_blank" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2A5.8 5.8 0 0 1 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2M7.6 4A3.6 3.6 0 0 0 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4A3.6 3.6 0 0 0 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5A1.25 1.25 0 0 1 18.5 6.75A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75A1.25 1.25 0 0 1 17.25 5.5M12 7A5 5 0 0 1 17 12A5 5 0 0 1 12 17A5 5 0 0 1 7 12A5 5 0 0 1 12 7M12 9A3 3 0 0 0 9 12A3 3 0 0 0 12 15A3 3 0 0 0 15 12A3 3 0 0 0 12 9Z"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Catálogo y Buscador -->
+  <main class="section-wrap">
+    <h2 class="section-title">Destacados</h2>
+    <input type="text" id="ps2SearchInput" class="ps2-search" placeholder="🔍 Buscar juego en el catálogo (ej: GTA, Mortal Kombat, Crash)...">
+    <div class="ps2-grid" id="ps2GamesGrid"></div>
+  </main>
+
+  <!-- Barra inferior fija -->
   <div class="ps2-cart-bar">
     <div class="ps2-cart-count">Añadidos: <strong id="ps2Count">0</strong></div>
     <button type="button" class="ps2-btn-send" id="ps2SendBtn" disabled>Enviar a WhatsApp</button>
@@ -202,14 +366,15 @@
     const WHATSAPP_NUMBER = "595976348162";
 
     const JUEGOS = [
-      { nombre: "1945 I II Arcade Game", img: "" },
-      { nombre: "Alone in the Dark: The New Nightmare", img: "" },
-      { nombre: "Alone in the Dark", img: "" },
-      { nombre: "Altered Beast", img: "" },
-      { nombre: "Crash Bandicoot: The Wrath of Cortex", img: "" },
-      { nombre: "Crash Twinsanity", img: "" },
-      { nombre: "GTA: San Andreas", img: "" },
-      { nombre: "GTA: Vice City", img: "" }
+      "1945 I II Arcade Game",
+      "Alone In The Dark The New Nightmare",
+      "Alone In The Dark",
+      "Altered Beast",
+      "Bully",
+      "Crash Bandicoot La Venganza De Cortex",
+      "Crash Twinsanity",
+      "Grand Theft Auto San Andreas",
+      "Mortal Kombat Armageddon"
     ];
 
     const seleccionados = new Set();
@@ -218,34 +383,40 @@
     const countEl = document.getElementById("ps2Count");
     const sendBtn = document.getElementById("ps2SendBtn");
 
+    function capitalizarPalabras(texto) {
+      return texto.replace(/\b\w/g, l => l.toUpperCase());
+    }
+
     function renderizar(filtro = "") {
       const texto = filtro.toLowerCase().trim();
       grid.innerHTML = "";
 
-      const filtrados = JUEGOS.filter(j => j.nombre.toLowerCase().includes(texto));
+      const filtrados = JUEGOS.filter(nombre => nombre.toLowerCase().includes(texto));
 
-      filtrados.forEach(juego => {
-        const estaElegido = seleccionados.has(juego.nombre);
+      filtrados.forEach(nombre => {
+        const estaElegido = seleccionados.has(nombre);
         const card = document.createElement("div");
         card.className = "ps2-card" + (estaElegido ? " selected" : "");
 
-        const coverContent = juego.img
-          ? `<img src="${juego.img}" alt="${juego.nombre}" loading="lazy">`
-          : `<span class="ps2-cover-placeholder">294 × 417<br>Portada</span>`;
+        const rutaExacta = `portadas/${encodeURIComponent(nombre)}.jpg`;
+        const rutaCapitalizada = `portadas/${encodeURIComponent(capitalizarPalabras(nombre))}.jpg`;
 
         card.innerHTML = `
-          <div class="ps2-cover-box">${coverContent}</div>
+          <div class="ps2-cover-box">
+            <img src="${rutaExacta}" alt="${nombre}" loading="lazy"
+                 onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='${rutaCapitalizada}';}else{this.parentElement.innerHTML='<span class=\\'ps2-cover-placeholder\\'>294 × 417<br>Sin portada</span>';}">
+          </div>
           <div class="ps2-card-body">
-            <div class="ps2-card-title">${juego.nombre}</div>
+            <div class="ps2-card-title">${nombre}</div>
             <button type="button" class="ps2-btn-add">${estaElegido ? "✓ Añadido" : "+ Añadir"}</button>
           </div>
         `;
 
         card.onclick = () => {
-          if (seleccionados.has(juego.nombre)) {
-            seleccionados.delete(juego.nombre);
+          if (seleccionados.has(nombre)) {
+            seleccionados.delete(nombre);
           } else {
-            seleccionados.add(juego.nombre);
+            seleccionados.add(nombre);
           }
           actualizarBarra();
           renderizar(searchInput.value);
