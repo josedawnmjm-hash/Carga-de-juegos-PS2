@@ -390,7 +390,8 @@
   <!-- Barra superior -->
   <nav class="top-nav">
     <div class="top-nav-left">
-      <img src="logo.png" alt="La Hoguera" class="store-logo" onerror="this.style.display='none'">
+      <img src="portadas/logo.png" alt="La Hoguera Store" class="store-logo"
+           onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='logo.png';}else{this.style.display='none';}">
       <span class="store-nav-title">LA HOGUERA STORE</span>
     </div>
     <button type="button" class="top-search-btn" onclick="document.getElementById('ps2SearchInput').focus()" aria-label="Buscar">🔍</button>
