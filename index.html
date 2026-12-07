@@ -238,7 +238,7 @@
     flex-direction: column;
     justify-content: space-between;
     flex-grow: 1;
-    gap: 8px;
+    gap: 7px;
     text-align: center;
   }
   .ps2-card-title {
@@ -250,6 +250,20 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+  .ps2-btn-trailer {
+    width: 100%;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid #ff3b30;
+    font-weight: bold;
+    font-size: 11.5px;
+    cursor: pointer;
+    background: rgba(255, 59, 48, 0.15);
+    color: #ff7b72;
+  }
+  .ps2-btn-trailer:hover {
+    background: rgba(255, 59, 48, 0.28);
   }
   .ps2-btn-add {
     width: 100%;
@@ -266,6 +280,68 @@
   .ps2-card.selected .ps2-btn-add {
     background: #25D366;
     color: #000000;
+  }
+
+  /* Ventana modal para YouTube Short */
+  .ps2-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.86);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .ps2-modal-backdrop.open {
+    display: flex;
+  }
+  .ps2-modal-box {
+    width: 100%;
+    max-width: 390px;
+    background: #1e1e1e;
+    border: 1px solid #3c3c3c;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ps2-modal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ps2-modal-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ps2-modal-close {
+    background: #333333;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .ps2-modal-player {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    max-height: 70vh;
+    background: #000000;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .ps2-modal-player iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
 
   /* Barra inferior fija de pedido */
@@ -338,11 +414,9 @@
       <a class="social-btn social-wa" href="https://wa.me/595976348162" target="_blank" aria-label="WhatsApp">
         <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/></svg>
       </a>
-      <!-- Reemplazá el # con el link de tu página de Facebook -->
       <a class="social-btn social-fb" href="https://www.facebook.com/share/1EzJ3iQHWX/" target="_blank" aria-label="Facebook">
         <svg viewBox="0 0 24 24"><path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z"/></svg>
       </a>
-      <!-- Reemplazá el # con el link de tu perfil de Instagram -->
       <a class="social-btn social-ig" href="https://www.instagram.com/la_hoguera_store?igsh=enQ5bjh1ZDNxemJh&igsi=enQ5bjh1ZDNxemJh" target="_blank" aria-label="Instagram">
         <svg viewBox="0 0 24 24"><path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2A5.8 5.8 0 0 1 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2M7.6 4A3.6 3.6 0 0 0 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4A3.6 3.6 0 0 0 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5A1.25 1.25 0 0 1 18.5 6.75A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75A1.25 1.25 0 0 1 17.25 5.5M12 7A5 5 0 0 1 17 12A5 5 0 0 1 12 17A5 5 0 0 1 7 12A5 5 0 0 1 12 7M12 9A3 3 0 0 0 9 12A3 3 0 0 0 12 15A3 3 0 0 0 15 12A3 3 0 0 0 12 9Z"/></svg>
       </a>
@@ -356,6 +430,17 @@
     <div class="ps2-grid" id="ps2GamesGrid"></div>
   </main>
 
+  <!-- Modal YouTube Short -->
+  <div class="ps2-modal-backdrop" id="ps2ShortModal">
+    <div class="ps2-modal-box">
+      <div class="ps2-modal-top">
+        <span class="ps2-modal-title" id="ps2ModalTitle">Tráiler</span>
+        <button type="button" class="ps2-modal-close" id="ps2ModalClose">✕ Cerrar</button>
+      </div>
+      <div class="ps2-modal-player" id="ps2ModalPlayer"></div>
+    </div>
+  </div>
+
   <!-- Barra inferior fija -->
   <div class="ps2-cart-bar">
     <div class="ps2-cart-count">Añadidos: <strong id="ps2Count">0</strong></div>
@@ -366,7 +451,7 @@
     const WHATSAPP_NUMBER = "595976348162";
 
     const JUEGOS = [
-      "1945 I II Arcade Game",
+      "1945 I II Arcade Game", short: "https://www.youtube.com/shorts/https://youtube.com/shorts/m31bv4pTP78?si=RYknroIC0-PfES-6"
       "Alone In The Dark The New Nightmare",
       "Alone In The Dark",
       "Altered Beast",
@@ -457,6 +542,42 @@
     const countEl = document.getElementById("ps2Count");
     const sendBtn = document.getElementById("ps2SendBtn");
 
+    const shortModal = document.getElementById("ps2ShortModal");
+    const modalTitle = document.getElementById("ps2ModalTitle");
+    const modalPlayer = document.getElementById("ps2ModalPlayer");
+    const modalClose = document.getElementById("ps2ModalClose");
+
+    function normalizarJuego(item) {
+      if (typeof item === "string") {
+        return { nombre: item, short: "" };
+      }
+      return { nombre: item.nombre || "", short: item.short || "" };
+    }
+
+    function obtenerIdYouTube(url) {
+      if (!url) return "";
+      const match = url.match(/(?:shorts\/|v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/);
+      return match ? match[1] : "";
+    }
+
+    function abrirShort(titulo, urlShort) {
+      const id = obtenerIdYouTube(urlShort);
+      if (!id) return;
+      modalTitle.textContent = titulo;
+      modalPlayer.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      shortModal.classList.add("open");
+    }
+
+    function cerrarShort() {
+      shortModal.classList.remove("open");
+      modalPlayer.innerHTML = "";
+    }
+
+    modalClose.addEventListener("click", cerrarShort);
+    shortModal.addEventListener("click", (e) => {
+      if (e.target === shortModal) cerrarShort();
+    });
+
     function capitalizarPalabras(texto) {
       return texto.replace(/\b\w/g, l => l.toUpperCase());
     }
@@ -465,9 +586,13 @@
       const texto = filtro.toLowerCase().trim();
       grid.innerHTML = "";
 
-      const filtrados = JUEGOS.filter(nombre => nombre.toLowerCase().includes(texto));
+      const filtrados = JUEGOS
+        .map(normalizarJuego)
+        .filter(juego => juego.nombre.toLowerCase().includes(texto));
 
-      filtrados.forEach(nombre => {
+      filtrados.forEach(juego => {
+        const { nombre, short } = juego;
+        const tieneShort = Boolean(obtenerIdYouTube(short));
         const estaElegido = seleccionados.has(nombre);
         const card = document.createElement("div");
         card.className = "ps2-card" + (estaElegido ? " selected" : "");
@@ -482,9 +607,18 @@
           </div>
           <div class="ps2-card-body">
             <div class="ps2-card-title">${nombre}</div>
+            ${tieneShort ? `<button type="button" class="ps2-btn-trailer">▶ Short</button>` : ""}
             <button type="button" class="ps2-btn-add">${estaElegido ? "✓ Añadido" : "+ Añadir"}</button>
           </div>
         `;
+
+        const trailerBtn = card.querySelector(".ps2-btn-trailer");
+        if (trailerBtn) {
+          trailerBtn.onclick = (e) => {
+            e.stopPropagation();
+            abrirShort(nombre, short);
+          };
+        }
 
         card.onclick = () => {
           if (seleccionados.has(nombre)) {
