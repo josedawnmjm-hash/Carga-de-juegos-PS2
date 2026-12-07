@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo PS2</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+  }
+  body {
+    background-color: #181818;
+    color: #ffffff;
+    padding: 14px 12px 95px 12px;
+  }
+
+  .ps2-header {
+    max-width: 1100px;
+    margin: 0 auto 12px auto;
+  }
+  .ps2-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: #ffffff;
+  }
+  .ps2-subtitle {
+    font-size: 13.5px;
+    color: #bbbbbb;
+    margin-bottom: 12px;
+  }
+  .ps2-search {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #444444;
+    background: #262626;
+    color: #ffffff;
+    font-size: 16px;
+    outline: none;
+  }
+  .ps2-search:focus {
+    border-color: #25D366;
+  }
+
+  /* 2 columnas en celular, alineadas a la misma altura por fila */
+  .ps2-grid {
+    max-width: 1100px;
+    margin: 14px auto 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-items: stretch;
+  }
+  @media (min-width: 600px) {
+    .ps2-grid {
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+  }
+
+  .ps2-card {
+    background: #222222;
+    border: 2px solid #333333;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    cursor: pointer;
+    transition: 0.15s;
+    user-select: none;
+  }
+  .ps2-card.selected {
+    border-color: #25D366;
+    background: #1c3324;
+  }
+
+  /* Recuadro de portada proporción 294 x 417 */
+  .ps2-cover-box {
+    width: 100%;
+    aspect-ratio: 294 / 417;
+    background: #2b2b2b;
+    border-bottom: 1px solid #383838;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .ps2-cover-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ps2-cover-placeholder {
+    font-size: 11px;
+    color: #888888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 6px;
+    text-align: center;
+  }
+
+  .ps2-card-body {
+    padding: 9px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+    gap: 8px;
+    text-align: center;
+  }
+  .ps2-card-title {
+    font-size: 13px;
+    line-height: 1.25;
+    color: #f5f5f5;
+    word-break: break-word;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ps2-btn-add {
+    width: 100%;
+    padding: 8px 6px;
+    border-radius: 6px;
+    border: none;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    background: #3a3a3a;
+    color: #ffffff;
+    margin-top: auto;
+  }
+  .ps2-card.selected .ps2-btn-add {
+    background: #25D366;
+    color: #000000;
+  }
+
+  /* Barra inferior fija en toda la pantalla */
+  .ps2-cart-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: #111111;
+    border-top: 1px solid #333333;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .ps2-cart-count {
+    font-size: 14px;
+    color: #ffffff;
+  }
+  .ps2-cart-count strong {
+    color: #25D366;
+    font-size: 16px;
+  }
+  .ps2-btn-send {
+    background: #25D366;
+    color: #000000;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ps2-btn-send:disabled {
+    background: #444444;
+    color: #888888;
+    cursor: not-allowed;
+  }
+</style>
+</head>
+<body>
+
+  <div class="ps2-header">
+    <h1 class="ps2-title">Catálogo PS2</h1>
+    <p class="ps2-subtitle">Tocá <strong>+ Añadir</strong> en los juegos que quieras y enviá tu lista por WhatsApp.</p>
+    <input type="text" id="ps2SearchInput" class="ps2-search" placeholder="🔍 Buscar juego (ej: Crash, GTA, PES)...">
+  </div>
+
+  <div class="ps2-grid" id="ps2GamesGrid"></div>
+
+  <div class="ps2-cart-bar">
+    <div class="ps2-cart-count">Añadidos: <strong id="ps2Count">0</strong></div>
+    <button type="button" class="ps2-btn-send" id="ps2SendBtn" disabled>Enviar a WhatsApp</button>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "595976348162";
+
+    const JUEGOS = [
+      { nombre: "1945 I II Arcade Game", img: "" },
+      { nombre: "Alone in the Dark: The New Nightmare", img: "" },
+      { nombre: "Alone in the Dark", img: "" },
+      { nombre: "Altered Beast", img: "" },
+      { nombre: "Crash Bandicoot: The Wrath of Cortex", img: "" },
+      { nombre: "Crash Twinsanity", img: "" },
+      { nombre: "GTA: San Andreas", img: "" },
+      { nombre: "GTA: Vice City", img: "" }
+    ];
+
+    const seleccionados = new Set();
+    const grid = document.getElementById("ps2GamesGrid");
+    const searchInput = document.getElementById("ps2SearchInput");
+    const countEl = document.getElementById("ps2Count");
+    const sendBtn = document.getElementById("ps2SendBtn");
+
+    function renderizar(filtro = "") {
+      const texto = filtro.toLowerCase().trim();
+      grid.innerHTML = "";
+
+      const filtrados = JUEGOS.filter(j => j.nombre.toLowerCase().includes(texto));
+
+      filtrados.forEach(juego => {
+        const estaElegido = seleccionados.has(juego.nombre);
+        const card = document.createElement("div");
+        card.className = "ps2-card" + (estaElegido ? " selected" : "");
+
+        const coverContent = juego.img
+          ? `<img src="${juego.img}" alt="${juego.nombre}" loading="lazy">`
+          : `<span class="ps2-cover-placeholder">294 × 417<br>Portada</span>`;
+
+        card.innerHTML = `
+          <div class="ps2-cover-box">${coverContent}</div>
+          <div class="ps2-card-body">
+            <div class="ps2-card-title">${juego.nombre}</div>
+            <button type="button" class="ps2-btn-add">${estaElegido ? "✓ Añadido" : "+ Añadir"}</button>
+          </div>
+        `;
+
+        card.onclick = () => {
+          if (seleccionados.has(juego.nombre)) {
+            seleccionados.delete(juego.nombre);
+          } else {
+            seleccionados.add(juego.nombre);
+          }
+          actualizarBarra();
+          renderizar(searchInput.value);
+        };
+
+        grid.appendChild(card);
+      });
+    }
+
+    function actualizarBarra() {
+      countEl.textContent = seleccionados.size;
+      sendBtn.disabled = seleccionados.size === 0;
+    }
+
+    searchInput.addEventListener("input", (e) => renderizar(e.target.value));
+
+    sendBtn.addEventListener("click", () => {
+      const lista = Array.from(seleccionados).map((nombre, idx) => `${idx + 1}. ${nombre}`).join("\n");
+      const mensaje = `Hola! Quiero pedir carga de PS2 con estos juegos:\n\n${lista}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    });
+
+    renderizar("");
+  </script>
+</body>
+</html>
